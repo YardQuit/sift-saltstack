@@ -16,8 +16,8 @@
 {# no leading '-' on the version tag below: it would strip the newline above and
    splice the last comment line onto the state ID, commenting the state out. #}
 {# renovate: datasource=github-release-attachments depName=YardQuit/csvdt #}
-{% set version = "1.3.0" -%}
-{%- set hash = "13af2899836b4ce4b9ebf2e39bc35192427a8062326903fd56a33167cf7f0d9c" -%}
+{% set version = "1.4.0" -%}
+{%- set hash = "003e8e04a5ac6e24a6f5b4e64f80deb233172a2f2e9e7b48018fff68fa7b39a5" -%}
 {%- set base_url = "https://github.com/YardQuit/csvdt/releases/download" -%}
 
 sift-scripts-csvdt:

@@ -1,5 +1,5 @@
 # Name: csvdt
-# Website: https://github.com/YardQuit/csvdt
+# Website: https://github.com/Tuatara-Editor/tuatara-csvdt
 # Description: Parse and normalise CSV on the command line, converting timestamps
 #              between epoch, ISO 8601 and Windows FILETIME forms and localising
 #              them to a time zone.
@@ -8,29 +8,29 @@
 # License: GPL-3.0-or-later
 # Notes: csvdt
 #
-# Upstream publishes one statically linked musl binary for Linux, x86-64 only, so
-# this state is guarded to amd64. Drop the guard once an aarch64-unknown-linux-musl
-# asset ships. Pinned to the version's own tag rather than the rolling 'release'
-# tag: that one is rebuilt monthly against a newer tzdata, so its checksum moves.
-# The published names carry a target triple; the installed command is 'csvdt'.
-{# no leading '-' on the version tag below: it would strip the newline above and
-   splice the last comment line onto the state ID, commenting the state out. #}
-{# renovate: datasource=github-release-attachments depName=YardQuit/csvdt #}
-{% set version = "1.4.0" -%}
-{%- set hash = "003e8e04a5ac6e24a6f5b4e64f80deb233172a2f2e9e7b48018fff68fa7b39a5" -%}
-{%- set base_url = "https://github.com/YardQuit/csvdt/releases/download" -%}
+# Upstream publishes one statically linked musl binary for Linux on each of x86-64
+# and aarch64; the file is picked by osarch. Pinned to the version's own tag rather
+# than the rolling 'release' tag: that one is rebuilt monthly against a newer
+# tzdata, so its checksum moves. The published names carry a target triple; the
+# installed command is 'csvdt'.
+{%- set version = "1.4.3" -%}
+{%- set base_url = "https://github.com/Tuatara-Editor/tuatara-csvdt/releases/download" -%}
+{%- if grains["osarch"] == "aarch64" or grains["osarch"] == "arm64" -%}
+{%- set target = "aarch64-unknown-linux-musl" -%}
+{%- set hash = "e074798b6215679f89a5bc0afa105b433d0261a63999b9c9b42f390eda0d593d" -%}
+{%- else -%}
+{%- set target = "x86_64-unknown-linux-musl" -%}
+{%- set hash = "d5f372aed5e4c17c06ead73595a130d642623cee1018e4d9eb93b0785bd482ca" -%}
+{%- endif %}
 
 sift-scripts-csvdt:
   file.managed:
     - name: /usr/local/bin/csvdt
-    - source: "{{ base_url }}/{{ version }}/csvdt-x86_64-unknown-linux-musl"
+    - source: "{{ base_url }}/{{ version }}/csvdt-{{ target }}"
     - source_hash: sha256={{ hash }}
     - mode: 0755
     - makedirs: True
     - keep_source: True
-    - onlyif:
-      - fun: match.grain
-        tgt: 'osarch:amd64'
 
 sift-scripts-csvdt-mandir:
   file.directory:

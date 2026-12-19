@@ -4,7 +4,7 @@
 #              between epoch, ISO 8601 and Windows FILETIME forms and localising
 #              them to a time zone.
 # Category:
-# Author: YardQuit
+# Author: Michael A Jones
 # License: GPL-3.0-or-later
 # Notes: csvdt
 #

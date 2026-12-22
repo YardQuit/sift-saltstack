@@ -13,14 +13,14 @@
 # than the rolling 'release' tag: that one is rebuilt monthly against a newer
 # tzdata, so its checksum moves. The published names carry a target triple; the
 # installed command is 'csvdt'.
-{%- set version = "1.4.3" -%}
+{%- set version = "1.4.4" -%}
 {%- set base_url = "https://github.com/Tuatara-Editor/tuatara-csvdt/releases/download" -%}
 {%- if grains["osarch"] == "aarch64" or grains["osarch"] == "arm64" -%}
 {%- set target = "aarch64-unknown-linux-musl" -%}
-{%- set hash = "e074798b6215679f89a5bc0afa105b433d0261a63999b9c9b42f390eda0d593d" -%}
+{%- set hash = "caff9ea5022b774a3b3e1384451dabbb34e2d8ccee7968d5911534b80f4e6bf2" -%}
 {%- else -%}
 {%- set target = "x86_64-unknown-linux-musl" -%}
-{%- set hash = "d5f372aed5e4c17c06ead73595a130d642623cee1018e4d9eb93b0785bd482ca" -%}
+{%- set hash = "83e3b7a59e4723210f68cf534ef28ee856744a6c232d461bf1878cc4e302111c" -%}
 {%- endif %}
 
 sift-scripts-csvdt:
